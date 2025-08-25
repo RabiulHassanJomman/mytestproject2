@@ -1704,13 +1704,16 @@ function populateEventsModal() {
     (eventsArray || []).forEach(event => {
         const eventCard = document.createElement("div");
         eventCard.className = `event-card ${event.urgent ? 'event-urgent' : ''}`;
+        const detailsList = Array.isArray(event.details)
+            ? event.details
+            : (event.details ? [String(event.details)] : []);
         
         eventCard.innerHTML = `
             <div class="event-title">${event.title}</div>
             <div class="event-date">📅 ${event.date} ${event.time ? `⏰ ${event.time}` : ''}</div>
             <div class="event-description">${event.description}</div>
             <div class="event-details">
-                ${event.details.map(detail => `<span class="event-detail">${detail}</span>`).join('')}
+                ${detailsList.map(detail => `<span class="event-detail">${detail}</span>`).join('')}
             </div>
         `;
         
